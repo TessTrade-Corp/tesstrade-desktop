@@ -37,10 +37,7 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<NOTES
           Quem já usa o TessTrade recebe esta versão automaticamente.
 
-          Para instalar pela primeira vez:
-          - Windows: TessTrade_${version}_x64-setup.exe
-          - macOS: TessTrade_${version}_universal.dmg
-          - Linux: .AppImage, .deb ou .rpm
+          Para instalar pela primeira vez no Windows, baixe TessTrade_${version}_x64-setup.exe.
           NOTES
           gh release create "v$version" incoming/* \
             --repo "$GITHUB_REPOSITORY" \
