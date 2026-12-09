@@ -34,6 +34,15 @@ jobs:
             echo "::error::branch $BRANCH does not match version $version"
             exit 1
           fi
+          current=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName')
+          current=${current#v}
+          if [ -n "$current" ]; then
+            newest=$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -n 1)
+            if [ "$current" = "$version" ] || [ "$newest" != "$version" ]; then
+              echo "::error::v$version is not newer than the latest release v$current"
+              exit 1
+            fi
+          fi
           cat > "$RUNNER_TEMP/notes.md" <<NOTES
           Quem já usa o TessTrade recebe esta versão automaticamente.
 
